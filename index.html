@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>folders</title>
+<meta name="claude:search" content="A minimal gallery of custom macOS folder icons. Browse folder designs, download a transparent PNG to set as a folder icon on a Mac, and copy an editable AI image prompt to generate a similar folder. Light lilac-white gallery with a detail sheet and prompt editor; like an icon pack store.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f7f5fa;--card:#ffffff;--line:#e7e3ee;--ink:#1d1926;--mute:#6e6880;--lilac:#7466d6;--lilac-ink:#ffffff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--lilac);outline-offset:3px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0}
+.logo{font:italic 28px/1 "Instrument Serif",serif;letter-spacing:.2px;color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.logo img{width:26px;height:26px;margin-top:2px;filter:drop-shadow(0 3px 4px rgba(40,30,70,.18))}
+.how-link{background:none;border:1px solid var(--line);border-radius:999px;padding:10px 16px;font-size:14px;color:var(--mute);min-height:44px}
+.how-link:hover{color:var(--ink);border-color:#cfc8dc}
+.nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.intro{padding:clamp(4px,1.5vw,16px) 0 28px;display:flex;flex-wrap:wrap;gap:24px;align-items:end;justify-content:space-between}
+.intro h1{font:400 clamp(30px,5vw,56px)/1.05 "Instrument Serif",serif;margin:0}
+@media (min-width:640px){.intro h1{white-space:nowrap}}
+.intro p{margin:12px 0 0;color:var(--mute);max-width:44ch}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:none;border-radius:999px;padding:0 16px;min-height:40px;font-size:14px;color:var(--mute)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+</style>
+<div class="wrap">
+<header>
+  <a class="logo" href="#"><img src="icons/silver-moon-sm.webp" alt="">folders</a>
+  <div class="nav"><button class="how-link" id="aboutBtn">About</button><button class="how-link" id="howBtn">How to set on Mac</button></div>
+</header>
+<section class="intro">
+  <div>
+    <h1>Make your desktop feel like you</h1>
+    <p>Download an icon for your Mac, or take its prompt, change a few words and generate your own.</p>
+  </div>
+  <div class="chips" id="chips"></div>
+</section>
+</div>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:clamp(12px,2vw,20px);padding-bottom:72px}
+.card{position:relative;background:var(--card);border:1px solid transparent;border-radius:22px;padding:14px 14px 16px;transition:border-color .2s,transform .2s}
+.card{box-shadow:0 1px 2px rgba(40,30,70,.04)}.card:hover{border-color:var(--line);transform:translateY(-3px);box-shadow:0 10px 30px rgba(40,30,70,.08)}
+.card button.open{all:unset;display:block;cursor:pointer;width:100%}
+.card img{display:block;width:100%;aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 12px 16px rgba(40,30,70,.18));transition:transform .3s}
+.card:hover img{transform:scale(1.04)}
+.card .meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px;padding:0 4px}
+.card b{font-weight:500;font-size:15px}
+.card small{color:var(--mute);font-size:13px}
+.quick{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.85);backdrop-filter:blur(6px);color:var(--ink);box-shadow:0 2px 8px rgba(40,30,70,.12);display:grid;place-items:center;opacity:0;transition:opacity .2s}
+.card:hover .quick,.quick:focus-visible{opacity:1}
+@media (hover:none){.quick{opacity:1}}
+.quick svg{width:18px;height:18px}
+.note{color:var(--mute);font-size:13px;padding-bottom:40px;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center}
+.note button{background:none;border:0;color:var(--mute);text-decoration:underline;font-size:13px;min-height:44px;padding:0}
+.card{cursor:grab;touch-action:manipulation}.card:active{cursor:grabbing}
+.card.ghost{opacity:.35;border:1px dashed var(--lilac);box-shadow:none}
+.card.drag{transform:rotate(-2deg) scale(1.03);box-shadow:0 20px 40px rgba(40,30,70,.18)}
+.sorting .card:hover{transform:none}.sorting .card:hover img{transform:none}
+</style>
+<main class="wrap">
+  <div class="grid" id="grid"></div>
+</main>
+
+<style>
+dialog{border:0;padding:0;background:transparent;color:var(--ink);max-width:none;max-height:none;width:100%;height:100%}
+dialog::backdrop{background:rgba(240,237,246,.7);backdrop-filter:blur(10px)}
+.sheet{width:min(1080px,calc(100% - 24px));margin:clamp(12px,4vh,48px) auto;background:var(--card);border:1px solid var(--line);box-shadow:0 30px 80px rgba(40,30,70,.16);border-radius:28px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);overflow:hidden;animation:up .28s ease}
+@keyframes up{from{opacity:0;transform:translateY(16px)}}
+.stage{background:radial-gradient(circle at 50% 45%,#ffffff,#ece8f3 75%);display:grid;place-items:center;padding:32px;position:relative;min-height:320px}
+.stage img{width:min(100%,420px);aspect-ratio:1;object-fit:contain;filter:drop-shadow(0 20px 26px rgba(40,30,70,.22))}
+.bgs{position:absolute;bottom:16px;left:50%;translate:-50% 0;display:flex;gap:6px;background:rgba(255,255,255,.7);box-shadow:0 2px 8px rgba(40,30,70,.1);padding:5px;border-radius:999px}
+.bgs button{width:26px;height:26px;border-radius:50%;border:2px solid transparent;padding:0}
+.bgs button[aria-pressed=true]{border-color:var(--lilac)}
+.side{padding:clamp(20px,3vw,36px);display:flex;flex-direction:column;gap:22px;max-height:calc(100vh - 2*clamp(12px,4vh,48px));overflow:auto}
+.top{display:flex;justify-content:space-between;align-items:start;gap:12px}
+.top h2{font:400 38px/1.05 "Instrument Serif",serif;margin:0}
+.top p{margin:6px 0 0;color:var(--mute);font-size:14px}
+.x{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;font-size:20px;line-height:1;flex:none}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.btn{min-height:44px;border-radius:14px;padding:0 18px;border:1px solid var(--line);background:none;font-size:15px;font-weight:500;display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink)}
+.btn:hover{border-color:#cfc8dc}
+.btn.pri{background:var(--lilac);color:var(--lilac-ink);border-color:var(--lilac)}
+.btn.pri:hover{filter:brightness(1.06)}
+.btn svg{width:17px;height:17px}
+h3{font-size:13px;font-weight:600;color:var(--mute);margin:0 0 10px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fields label{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--mute)}
+.fields label.full{grid-column:1/-1}
+.fields input{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:16px;min-height:44px}
+.fields input:focus{border-color:var(--lilac);outline:none}
+.prompt{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:16px;font-size:14px;line-height:1.6;color:var(--ink)}
+.prompt mark{background:rgba(116,102,214,.12);color:#5a4cc0;border-radius:4px;padding:0 3px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px}
+.linkbtn{background:none;border:0;color:var(--mute);font-size:13px;text-decoration:underline;min-height:44px;padding:0}
+@media (max-width:820px){.sheet{grid-template-columns:1fr}.stage{min-height:260px;padding:24px}.stage img{width:min(70%,300px)}.side{max-height:none}dialog{overflow:auto}}
+@media (max-width:480px){.fields{grid-template-columns:1fr}}
+</style>
+<dialog id="dlg" aria-labelledby="dTitle">
+  <div class="sheet">
+    <div class="stage" id="stage">
+      <img id="dImg" alt="">
+      <div class="bgs" id="bgs" aria-label="Preview background"></div>
+    </div>
+    <div class="side">
+      <div class="top">
+        <div><h2 id="dTitle"></h2><p id="dSub"></p></div>
+        <button class="x" id="close" aria-label="Close">×</button>
+      </div>
+      <div class="actions">
+        <button class="btn pri" id="dl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>Download PNG</button>
+        <button class="btn" id="cpImg">Copy image</button>
+        <a class="btn" id="openPng" target="_blank" rel="noopener" hidden>Open PNG</a>
+      </div>
+      <div>
+        <h3>Make your own version</h3>
+        <div class="fields" id="fields"></div>
+      </div>
+      <div>
+        <h3>Prompt</h3>
+        <div class="prompt" id="prompt"></div>
+        <div class="row">
+          <button class="linkbtn" id="reset">Reset to original</button>
+          <div class="actions">
+            <button class="btn" id="dlTxt">Download .txt</button>
+            <button class="btn pri" id="cpPrompt">Copy prompt</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<style>
+#how .sheet{display:block;max-width:560px;padding:clamp(22px,4vw,36px)}
+#how ol{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:14px;counter-reset:s}
+#how li{display:grid;grid-template-columns:36px 1fr;gap:12px;align-items:start;color:var(--ink)}
+#how li::before{counter-increment:s;content:counter(s);width:32px;height:32px;border-radius:50%;background:var(--lilac);color:var(--lilac-ink);display:grid;place-items:center;font-weight:600;font-size:14px}
+kbd{font:inherit;font-size:13px;border:1px solid var(--line);border-radius:6px;padding:1px 6px;background:var(--bg)}
+.toast{position:fixed;left:50%;bottom:24px;translate:-50% 20px;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:14px;font-size:14px;font-weight:500;opacity:0;pointer-events:none;transition:.25s;z-index:10}
+.toast.on{opacity:1;translate:-50% 0}
+</style>
+<dialog id="how" aria-labelledby="hTitle">
+  <div class="sheet">
+    <div class="top"><h2 id="hTitle">Set a folder icon on Mac</h2><button class="x" id="hClose" aria-label="Close">×</button></div>
+    <ol>
+      <li><span>Download the PNG and open it in <b>Preview</b>. Press <kbd>⌘A</kbd>, then <kbd>⌘C</kbd>. Or use <b>Copy image</b> right on the site.</span></li>
+      <li><span>Right-click your folder → <b>Get Info</b> (<kbd>⌘I</kbd>).</span></li>
+      <li><span>Click the small folder icon at the top-left of the Info window so it gets a highlight, and press <kbd>⌘V</kbd>.</span></li>
+      <li><span>To go back to the default, select that icon again and press <kbd>Delete</kbd>.</span></li>
+    </ol>
+  </div>
+</dialog>
+<style>
+#about .sheet{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);max-width:860px;align-items:stretch}
+.ph{margin:0;padding:16px 0 16px 16px;display:flex}
+.ph img{width:100%;height:100%;min-height:360px;object-fit:cover;object-position:50% 30%;border-radius:18px;display:block}
+.ph span{font:italic 64px/1 "Instrument Serif",serif;color:var(--lilac)}
+.ab{padding:clamp(24px,4vw,40px);display:flex;flex-direction:column;gap:14px}
+.ab h2{font:400 clamp(34px,4vw,44px)/1.05 "Instrument Serif",serif;margin:0}
+.ab .role{color:var(--mute);font-size:14px;margin:-4px 0 4px}
+.ab p{margin:0;color:var(--ink);font-size:15.5px;line-height:1.6}
+.soc{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:6px}
+.soc a{color:var(--ink);font-size:15px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--lilac)}
+.soc a:hover{color:var(--lilac)}
+#about .x{position:absolute;top:16px;right:16px;background:var(--card)}
+#about .sheet{position:relative}
+@media (max-width:700px){#about .sheet{grid-template-columns:1fr}.ph{padding:16px 16px 0}.ph img{min-height:0;aspect-ratio:4/3.4;object-position:50% 25%}}
+</style>
+<dialog id="about" aria-labelledby="aTitle">
+  <div class="sheet">
+    <figure class="ph" id="aboutPhoto"><img src="me.jpg" alt="Iryna Lupan at her desk"></figure>
+    <div class="ab">
+      <h2 id="aTitle">I'm Iryna Lupan</h2>
+      <div class="role">product designer · design engineer</div>
+      <p>What if your MacBook folders were actually fun to look at? 🎀</p>
+      <p>I created a little space where you can discover playful folder designs, download your favorites, and grab the AI prompts to recreate them in your own aesthetic.</p>
+      <p>Pick a folder, copy its prompt, remix it, and give your desktop a personality of its own 🪄✨</p>
+      <div class="soc">
+        <a href="https://www.instagram.com/iryna_lupan/" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.tiktok.com/@iryna_lupan" target="_blank" rel="noopener">TikTok</a>
+        <a href="https://www.youtube.com/@iryna_lupan" target="_blank" rel="noopener">YouTube</a>
+      </div>
+    </div>
+    <button class="x" id="aClose" aria-label="Close">×</button>
+  </div>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
+<script>
+{
+const D=[
+ {id:'silver-moon',name:'Silver moon',tag:'Metal',f:{color:'polished silver',material:'embossed matte sterling silver plate with a thin raised border',art:'a large crescent moon, stars and snowflakes intertwined with thorny gothic vine flourishes and tiny hearts in high relief, a star on the tab',text:'',font:'',bg:'plain white'}},
+ {id:'tin-tile',name:'White tile',tag:'Ceramic',f:{color:'pure white',material:'glossy white enamel embossed pressed-tin ceiling tile with a thick rounded raised rim',art:'symmetrical high-relief Victorian acanthus scrolls, leaves, fleur-de-lis and a central rosette with a beaded border, a small matching flourish on the tab',text:'',font:'',bg:'plain white'}},
+ {id:'rose-tile',name:'Rose tile',tag:'Ceramic',f:{color:'soft pastel pink',material:'glossy pink crackle-glazed ceramic tile with a thick rounded raised rim',art:'a high-relief rose with a bud and leaves inside a raised circle, small leaf ornaments in the four corners, a small leaf flourish on the tab',text:'',font:'',bg:'plain white'}},
+ {id:'wild-horses',name:'Wild horses',tag:'Photo',f:{color:'muted olive green and warm beige, faded vintage tones',material:'grainy matte film photo print with heavy analog grain and a slight sepia wash',art:'a collage of misty green rolling hills under an overcast sky, a small herd of chestnut horses running in the distance, overlaid with flat solid white horse silhouettes in mid-gallop like paper cut-out stickers, one large and a few smaller ones scattered diagonally, the landscape continuing onto the back panel',text:'',font:'',bg:'plain white'}},
+ {id:'winter-steel',name:'Winter steel',tag:'Metal',f:{color:'brushed steel grey',material:'scratched brushed metal with chrome reflections',art:'no image',text:'Winter',font:'engraved copperplate script',bg:'plain white'}},
+ {id:'deer-fur',name:'Deer fur',tag:'Texture',f:{color:'warm caramel with white spots',material:'fluffy deer faux fur',art:'no image, the fur pattern covers the whole folder',text:'',font:'',bg:'plain white'}},
+ {id:'snow-leopard',name:'Snow leopard',tag:'Texture',f:{color:'white with faint grey spots',material:'soft fluffy snow leopard faux fur',art:'no image, the pattern covers the whole folder',text:'',font:'',bg:'plain white'}},
+ {id:'cheetah-cream',name:'Cheetah cream',tag:'Texture',f:{color:'cream beige with small dark brown spots',material:'short-haired spotted hide',art:'no image, the pattern covers the whole folder',text:'',font:'',bg:'plain white'}},
+ {id:'dark-fawn',name:'Dark fawn',tag:'Texture',f:{color:'dark chocolate brown with cream white spots',material:'short fawn fur',art:'no image, the pattern covers the whole folder',text:'',font:'',bg:'plain white'}},
+ {id:'foil-angel',name:'Foil angel',tag:'Metal',f:{color:'silver',material:'crinkled reflective aluminium foil',art:'a pair of embossed angel wings with curled tips in the center, small embossed sparkle stars and dots around them',text:'',font:'',bg:'plain white'}},
+ {id:'silver-foil',name:'Silver foil',tag:'Metal',f:{color:'silver',material:'crinkled reflective silver foil with chrome reflections',art:'no image',text:'',font:'',bg:'plain white'}},
+ {id:'falling-stars',name:'Falling stars',tag:'Art',f:{color:'soft light grey and glowing white',material:'matte grainy paper',art:'glowing white falling stars with long light trails and small glitter clusters',text:'',font:'',bg:'plain white'}},
+ {id:'blue-batik',name:'Blue batik',tag:'Art',f:{color:'dusty blue and white',material:'hand-painted linen fabric with visible weave',art:'soft white brushstroke dabs swirling across the whole folder, watercolor batik feel',text:'',font:'',bg:'plain white'}},
+ {id:'insect-wing',name:'Insect wing',tag:'Texture',f:{color:'pale ivory with dark brown veins',material:'translucent insect wing membrane with tiny speckles, light shining through',art:'no image, the branching vein pattern covers the whole folder',text:'',font:'',bg:'plain white'}},
+ {id:'pearl-shell',name:'Pearl shell',tag:'Texture',f:{color:'iridescent cream with lilac and blue sheen',material:'glossy mother-of-pearl nacre',art:'a seashell spiral swirl on the front panel',text:'',font:'',bg:'plain white'}},
+ {id:'moss-spots',name:'Moss spots',tag:'Texture',f:{color:'bright lime green with big white spots',material:'fluffy green faux fur',art:'no image, the spotted fur pattern covers the whole folder',text:'',font:'',bg:'plain white'}},
+ {id:'cow-fur',name:'Cow fur',tag:'Texture',f:{color:'white with black spots',material:'fluffy white faux fur',art:'no image, the fur pattern covers the whole folder',text:'',font:'',bg:'plain white'}},
+ {id:'ice-cubes',name:'Ice cubes',tag:'Photo',f:{color:'pale icy blue-grey and white',material:'frosted matte glass',art:'soft-focus ice cubes seen through frosted glass, dreamy and minimal, across both panels',text:'',font:'',bg:'plain white'}},
+ {id:'garden-toile',name:'Garden toile',tag:'Paper',f:{color:'indigo blue on off-white',material:'matte linen fabric',art:'toile de Jouy engraving-style pattern: a formal garden with a tiered fountain, peacocks and songbirds on flowering branches, a domed gazebo, climbing roses and a sailing boat on a lake, across both panels',text:'',font:'',bg:'plain white'}},
+ {id:'sun-print',name:'Sun print',tag:'Paper',f:{color:'soft sage green and pale cream',material:'matte sun-print photogram paper',art:'botanical sun print of pale cream flowers, ferns and leaves scattered across both the back and front panels',text:'',font:'',bg:'plain white'}},
+ {id:'sepia-fern',name:'Sepia fern',tag:'Paper',f:{color:'mottled sepia brown and pale cream',material:'matte sun-print paper',art:'pale cream fern and wild grass silhouettes across both the back and front panels',text:'',font:'',bg:'plain white'}},
+ {id:'holiday-note',name:'Holiday note',tag:'Paper',f:{color:'dusty green',material:'matte paper',art:'an oval white lace doily label in the center',text:'happy holidays',font:'white rounded serif',bg:'plain white'}}
+];
+const FIELDS=[['color','Main color'],['material','Material / surface'],['art','Artwork on the front','full'],['text','Text (optional)'],['font','Lettering style']];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dlIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14"/></svg>';
+let filter='All',cur=null,vals={};
+const OK='foldery-order';
+let order=D.map(d=>d.id);
+try{const sv=JSON.parse(localStorage.getItem(OK)||'null');if(Array.isArray(sv)){const ids=new Set(order);order=[...sv.filter(i=>ids.has(i)),...order.filter(i=>!sv.includes(i))]}}catch(e){}
+const byId=Object.fromEntries(D.map(d=>[d.id,d]));
+function saveOrder(){try{localStorage.setItem(OK,JSON.stringify(order))}catch(e){}}
+
+const tags=['All',...new Set(D.map(d=>d.tag))];
+function chips(){$('#chips').innerHTML=tags.map(t=>`<button class="chip" aria-pressed="${t===filter}" data-t="${t}">${t}</button>`).join('')}
+function grid(){
+  $('#grid').innerHTML=order.map(i=>byId[i]).filter(d=>filter==='All'||d.tag===filter).map(d=>`
+  <div class="card" data-card="${d.id}">
+    <button class="open" data-id="${d.id}" aria-label="Open ${d.name}"><img src="icons/${d.id}-sm.webp" alt="${d.name} folder icon" loading="lazy"></button>
+    <div class="meta"><b>${d.name}</b><small>${d.tag}</small></div>
+    <button class="quick" data-dl="${d.id}" aria-label="Download ${d.name} PNG">${dlIcon}</button>
+  </div>`).join('');
+}
+chips();grid();saveOrder();
+if(window.Sortable)Sortable.create($('#grid'),{animation:220,ghostClass:'ghost',dragClass:'drag',forceFallback:true,fallbackTolerance:6,delayOnTouchOnly:true,delay:180,
+  onStart:()=>document.body.classList.add('sorting'),
+  onEnd:()=>{document.body.classList.remove('sorting');
+    const vis=[...$('#grid').children].map(c=>c.dataset.card);const set=new Set(vis);let k=0;
+    order=order.map(i=>set.has(i)?vis[k++]:i);saveOrder()}});
+$('#chips').onclick=e=>{const t=e.target.dataset.t;if(!t)return;filter=t;chips();grid()};
+$('#grid').onclick=e=>{
+  const q=e.target.closest('[data-dl]');if(q){download(q.dataset.dl);return}
+  const o=e.target.closest('[data-id]');if(o)location.hash=o.dataset.id;
+};
+
+function toast(m){const t=$('#toast');const host=document.querySelector('dialog[open]')||document.body;if(t.parentNode!==host)host.appendChild(t);t.textContent=m;t.classList.add('on');clearTimeout(t._);t._=setTimeout(()=>t.classList.remove('on'),2200)}
+
+const BG=[['#f2f0f6','radial-gradient(circle at 50% 45%,#ffffff,#ece8f3 75%)'],['#141218','radial-gradient(circle at 50% 45%,#2a2638,#141218 70%)'],['#7d8bb0','linear-gradient(160deg,#9aa7c9,#5e6b93)']];
+$('#bgs').innerHTML=BG.map((b,i)=>`<button style="background:${b[0]}" aria-label="Background ${i+1}" aria-pressed="${i===0}" data-i="${i}"></button>`).join('');
+$('#bgs').onclick=e=>{const i=e.target.dataset.i;if(i==null)return;$('#stage').style.background=BG[i][1];[...$('#bgs').children].forEach((b,j)=>b.setAttribute('aria-pressed',j==i))};
+
+function promptText(v,mark){
+  const m=x=>mark?`<mark>${esc(x)}</mark>`:x;
+  let s=`A macOS folder icon in the style of the modern Finder folder: a back panel with a tab and a slightly shorter front panel, rounded corners, soft shadow and a subtle light edge. Main color: ${m(v.color)}. Surface: ${m(v.material)}. Front artwork: ${m(v.art)}.`;
+  if(v.text.trim())s+=` Text on the front: "${m(v.text)}" in ${m(v.font||'elegant lettering')}.`;
+  s+=` Centered front view, the folder fills the frame, isolated on a ${m(v.bg)} background, square 1:1, 1024×1024, crisp detail, no other objects.`;
+  return s;
+}
+function renderPrompt(){$('#prompt').innerHTML=promptText(vals,true)}
+function renderFields(){
+  $('#fields').innerHTML=FIELDS.map(([k,l,c])=>`<label class="${c||''}">${l}<input id="f-${k}" data-k="${k}" value="${esc(vals[k])}" autocomplete="off"></label>`).join('');
+}
+$('#fields').oninput=e=>{const k=e.target.dataset.k;if(!k)return;vals[k]=e.target.value;renderPrompt()};
+$('#reset').onclick=()=>{vals={...cur.f};renderFields();renderPrompt();toast('Prompt reset')};
+
+function open(id){
+  const d=D.find(x=>x.id===id);if(!d)return;
+  cur=d;vals={...d.f};
+  $('#dImg').src=`icons/${d.id}.png`;$('#dImg').alt=`${d.name} folder icon`;
+  $('#dTitle').textContent=d.name;$('#dSub').textContent=`${d.tag} · PNG 1024 × 1024, transparent`;
+  $('#openPng').href=`icons/${d.id}.png`;
+  renderFields();renderPrompt();
+  if(!$('#dlg').open)$('#dlg').showModal();
+}
+function route(){const h=location.hash.slice(1);if(h&&D.some(d=>d.id===h))open(h);else if($('#dlg').open)$('#dlg').close()}
+window.addEventListener('hashchange',route);route();
+$('#close').onclick=()=>$('#dlg').close();
+$('#dlg').addEventListener('close',()=>{if(location.hash)history.replaceState(null,'',location.pathname+location.search)});
+$('#dlg').onclick=e=>{if(e.target===$('#dlg'))$('#dlg').close()};
+$('#howBtn').onclick=()=>$('#how').showModal();
+$('#aboutBtn').onclick=()=>$('#about').showModal();
+$('#aClose').onclick=()=>$('#about').close();
+$('#about').onclick=e=>{if(e.target===$('#about'))$('#about').close()};
+$('#hClose').onclick=()=>$('#how').close();
+$('#how').onclick=e=>{if(e.target===$('#how'))$('#how').close()};
+
+let dls=null;
+if(window.claude&&window.claude.use)claude.use('downloads').then(x=>{dls=x}).catch(()=>{});
+async function save(filename,blob){
+  if(!dls){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);return}
+  try{await dls.save({filename,data:blob});}
+  catch(e){try{await dls.save({filename,data:new Uint8Array(await blob.arrayBuffer())})}catch(_){toast('Download was cancelled')}}
+}
+async function download(id){
+  try{const b=await (await fetch(`icons/${id}.png`)).blob();await save(`${id}-folder.png`,b)}catch(e){toast('Couldn’t load the image')}
+}
+$('#dl').onclick=()=>download(cur.id);
+$('#cpImg').onclick=async()=>{
+  try{const p=fetch(`icons/${cur.id}.png`).then(r=>r.blob());await navigator.clipboard.write([new ClipboardItem({'image/png':p})]);toast('Image copied — paste it in Get Info')}
+  catch(e){toast('Copy isn’t allowed here — download instead')}
+};
+$('#cpPrompt').onclick=async()=>{try{await navigator.clipboard.writeText(promptText(vals,false));toast('Prompt copied')}catch(e){toast('Couldn’t copy — select the text instead')}};
+$('#dlTxt').onclick=()=>save(`${cur.id}-prompt.txt`,new Blob([promptText(vals,false)],{type:'text/plain'}));
+}
+</script>
+</body>
+</html>
